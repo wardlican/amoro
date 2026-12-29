@@ -146,6 +146,10 @@
                             </li class="topnav-page-selection">
                         
                             <li class="topnav-page-selection">
+                            <a   href="https://amoro.apache.org/docs/latest/../../docs/0.9.0/">0.9.0-incubating</a>
+                            </li class="topnav-page-selection">
+                        
+                            <li class="topnav-page-selection">
                             <a   href="https://amoro.apache.org/docs/latest/../../docs/0.8.1/">0.8.1-incubating</a>
                             </li class="topnav-page-selection">
                         
@@ -305,6 +309,8 @@
         
             
         
+            
+        
     
 
     
@@ -411,6 +417,10 @@
                     
                         <li>
                             <a href="../self-optimizing/">Self-Optimizing</a>
+                        </li>
+                    
+                        <li>
+                            <a href="../process/">Processes</a>
                         </li>
                     
                         <li>
@@ -553,6 +563,14 @@
                             <a href="../mixed-hive-format/">Mixed-Hive</a>
                         </li>
                     
+                        <li>
+                            <a href="../hudi-format/">Hudi</a>
+                        </li>
+                    
+                        <li>
+                            <a href="../lance-format/">Lance</a>
+                        </li>
+                    
                 </ul>
         </div>
             
@@ -659,7 +677,7 @@
                         <p>This documentation reflects the <code>latest</code> development version and may change before the next official release.</p>
                         <p>
                             For the latest stable documentation, see
-                            <a href="https://amoro.apache.org/docs/latest/../../docs/0.8.1/"><strong>0.8.1-incubating</strong></a>.
+                            <a href="https://amoro.apache.org/docs/latest/../../docs/0.9.0/"><strong>0.9.0-incubating</strong></a>.
                         </p>
                     </div>
                     <!--
@@ -681,7 +699,7 @@
 <h1 id="trino">Trino</h1>
 <h2 id="iceberg-format">Iceberg format</h2>
 <p>Iceberg format can be accessed using the Iceberg Connector provided by Trino.
-please refer to the documentation at <a href="https://trino.io/docs/current/connector/iceberg.html#">Iceberg Trino user manual</a> for more information.</p>
+please refer to the documentation at <a href="https://trino.io/docs/current/connector/iceberg.html">Iceberg Trino user manual</a> for more information.</p>
 <h2 id="paimon-format">Paimon format</h2>
 <p>Paimon format can be accessed using the Paimon Connector provided by Trino.
 please refer to the documentation at <a href="https://paimon.apache.org/docs/master/engines/trino/">Paimon Trino user manual</a> for more information.</p>
@@ -692,24 +710,24 @@ please refer to the documentation at <a href="https://paimon.apache.org/docs/mas
 and extract the contents of the amoro-trino package amoro-mixed-trino-xx.tar.gz to the {trino_home}/plugin/amoro directory.</li>
 <li>Configure the Catalog configuration file for Amoro in the {trino_home}/etc/catalog directory, for example:</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-tex" data-lang="tex"><span style="display:flex;"><span>connector.name=mixed-format
-</span></span><span style="display:flex;"><span>amoro.url=thrift://{ip}:{port}/{catalogName}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-tex" data-lang="tex"><span style="display:flex"><span>connector.name=mixed-format
+</span></span><span style="display:flex"><span>amoro.url=thrift://{ip}:{port}/{catalogName}
 </span></span></code></pre></div><ul>
 <li>Configure the JVM configuration file for Trino in the {trino_home}/etc directory named <code>jvm.config</code> :</li>
 </ul>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-tex" data-lang="tex"><span style="display:flex;"><span>--add-exports=java.security.jgss/sun.security.krb5=ALL-UNNAMED
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-tex" data-lang="tex"><span style="display:flex"><span>--add-exports=java.security.jgss/sun.security.krb5=ALL-UNNAMED
 </span></span></code></pre></div><h3 id="support-sql-statement">Support SQL statement</h3>
 <h4 id="query-table">Query Table</h4>
 <p>By adopting the Merge-On-Read approach to read Mixed Format, the latest data of the table can be read, for example:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">&#34;{TABLE_NAME}&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sql" data-lang="sql"><span style="display:flex"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">&#34;{TABLE_NAME}&#34;</span>
 </span></span></code></pre></div><h4 id="query-basestore-of-table">Query BaseStore of Table</h4>
 <p>Directly querying the BaseStore in a table with a primary key is supported. The BaseStore stores the stock data of the table, which is usually generated by batch job or optimization.
 The queried data is static, and the query efficiency is very high, but the timeliness is not good. The syntax is as follows:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">&#34;{TABLE_NAME}#BASE&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sql" data-lang="sql"><span style="display:flex"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">&#34;{TABLE_NAME}#BASE&#34;</span>
 </span></span></code></pre></div><h4 id="query-changestore-of-table">Query ChangeStore of Table</h4>
 <p>Directly querying the ChangeStore in a table with a primary key is supported. The ChangeStore stores the stream and change data of the table, which is usually written in real time by stream job.
 The change records of the table can be queried through the ChangeStore, and the expiry time of the data in the ChangeStore determines how long ago the change records can be queried.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">&#34;{TABLE_NAME}#CHANGE&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sql" data-lang="sql"><span style="display:flex"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#e6db74">&#34;{TABLE_NAME}#CHANGE&#34;</span>
 </span></span></code></pre></div><p>Three additional columns will be included in the query result, which are:</p>
 <ul>
 <li>_transaction_id: The transaction ID allocated by AMS when the data is written. In batch mode, it is allocated for each SQL execution, and in stream mode, it is allocated for each checkpoint.</li>
@@ -718,85 +736,85 @@ The change records of the table can be queried through the ChangeStore, and the 
 </ul>
 <h4 id="trino-and-amoro-type-mapping">Trino and Amoro Type Mapping:</h4>
 <table>
-  <thead>
-      <tr>
-          <th style="text-align: left">Amoro type</th>
-          <th style="text-align: left">Trino type</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: left"><code>BOOLEAN</code></td>
-          <td style="text-align: left"><code>BOOLEAN</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>INT</code></td>
-          <td style="text-align: left"><code>INTEGER</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>LONG</code></td>
-          <td style="text-align: left"><code>BIGINT</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>FLOAT</code></td>
-          <td style="text-align: left"><code>REAL</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>DOUBLE</code></td>
-          <td style="text-align: left"><code>DOUBLE</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>DECIMAL(p,s)</code></td>
-          <td style="text-align: left"><code>DECIMAL(p,s)</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>DATE</code></td>
-          <td style="text-align: left"><code>DATE</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>TIME</code></td>
-          <td style="text-align: left"><code>TIME(6)</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>TIMESTAMP</code></td>
-          <td style="text-align: left"><code>TIMESTAMP(6)</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>TIMESTAMPTZ</code></td>
-          <td style="text-align: left"><code>TIMESTAMP(6) WITH TIME ZONE</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>STRING</code></td>
-          <td style="text-align: left"><code>VARCHAR</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>UUID</code></td>
-          <td style="text-align: left"><code>UUID</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>BINARY</code></td>
-          <td style="text-align: left"><code>VARBINARY</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>STRUCT(...)</code></td>
-          <td style="text-align: left"><code>ROW(...)</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>LIST(e)</code></td>
-          <td style="text-align: left"><code>ARRAY(e)</code></td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><code>MAP(k,v)</code></td>
-          <td style="text-align: left"><code>MAP(k,v)</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th style="text-align: left">Amoro type</th>
+					<th style="text-align: left">Trino type</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>BOOLEAN</code></td>
+					<td style="text-align: left"><code>BOOLEAN</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>INT</code></td>
+					<td style="text-align: left"><code>INTEGER</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>LONG</code></td>
+					<td style="text-align: left"><code>BIGINT</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>FLOAT</code></td>
+					<td style="text-align: left"><code>REAL</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>DOUBLE</code></td>
+					<td style="text-align: left"><code>DOUBLE</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>DECIMAL(p,s)</code></td>
+					<td style="text-align: left"><code>DECIMAL(p,s)</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>DATE</code></td>
+					<td style="text-align: left"><code>DATE</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>TIME</code></td>
+					<td style="text-align: left"><code>TIME(6)</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>TIMESTAMP</code></td>
+					<td style="text-align: left"><code>TIMESTAMP(6)</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>TIMESTAMPTZ</code></td>
+					<td style="text-align: left"><code>TIMESTAMP(6) WITH TIME ZONE</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>STRING</code></td>
+					<td style="text-align: left"><code>VARCHAR</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>UUID</code></td>
+					<td style="text-align: left"><code>UUID</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>BINARY</code></td>
+					<td style="text-align: left"><code>VARBINARY</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>STRUCT(...)</code></td>
+					<td style="text-align: left"><code>ROW(...)</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>LIST(e)</code></td>
+					<td style="text-align: left"><code>ARRAY(e)</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>MAP(k,v)</code></td>
+					<td style="text-align: left"><code>MAP(k,v)</code></td>
+			</tr>
+	</tbody>
 </table>
 <h3 id="trino-uses-proxy-user-to-access-hadoop-cluster">Trino uses proxy user to access Hadoop cluster.</h3>
 <p>By default, when Trino queries Amoro, it uses the Hadoop user configured in the <a href="../managing-catalogs/#create-catalog">catalog creation</a> to access the Hadoop cluster.
 To use Trino&rsquo;s user to access the Hadoop cluster, you need enable Hadoop impersonation by adding the mixed-format.hdfs.impersonation.enabled=true parameter in the Amoro catalog configuration file located in the {trino_home}/etc/catalog directory, as follows.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-tex" data-lang="tex"><span style="display:flex;"><span>connector.name=mixed-format
-</span></span><span style="display:flex;"><span>amoro.url=thrift://{ip}:{port}/{catalogName}
-</span></span><span style="display:flex;"><span>mixed-format.hdfs.impersonation.enabled=true
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-tex" data-lang="tex"><span style="display:flex"><span>connector.name=mixed-format
+</span></span><span style="display:flex"><span>amoro.url=thrift://{ip}:{port}/{catalogName}
+</span></span><span style="display:flex"><span>mixed-format.hdfs.impersonation.enabled=true
 </span></span></code></pre></div><p><code>mixed-format.hdfs.impersonation.enabled</code> default false</p>
 <div class="info">
     To use Hadoop impersonation, you need to enable the proxy feature for the Hadoop user configured in the <a href="../managing-catalogs/#create-catalog">catalog creation</a> in the Hadoop cluster beforehand，

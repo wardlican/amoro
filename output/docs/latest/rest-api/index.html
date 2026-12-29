@@ -146,6 +146,10 @@
                             </li class="topnav-page-selection">
                         
                             <li class="topnav-page-selection">
+                            <a   href="https://amoro.apache.org/docs/latest/../../docs/0.9.0/">0.9.0-incubating</a>
+                            </li class="topnav-page-selection">
+                        
+                            <li class="topnav-page-selection">
                             <a   href="https://amoro.apache.org/docs/latest/../../docs/0.8.1/">0.8.1-incubating</a>
                             </li class="topnav-page-selection">
                         
@@ -305,6 +309,8 @@
         
             
         
+            
+        
     
 
     
@@ -411,6 +417,10 @@
                     
                         <li>
                             <a href="../self-optimizing/">Self-Optimizing</a>
+                        </li>
+                    
+                        <li>
+                            <a href="../process/">Processes</a>
                         </li>
                     
                         <li>
@@ -553,6 +563,14 @@
                             <a href="../mixed-hive-format/">Mixed-Hive</a>
                         </li>
                     
+                        <li>
+                            <a href="../hudi-format/">Hudi</a>
+                        </li>
+                    
+                        <li>
+                            <a href="../lance-format/">Lance</a>
+                        </li>
+                    
                 </ul>
         </div>
             
@@ -659,7 +677,7 @@
                         <p>This documentation reflects the <code>latest</code> development version and may change before the next official release.</p>
                         <p>
                             For the latest stable documentation, see
-                            <a href="https://amoro.apache.org/docs/latest/../../docs/0.8.1/"><strong>0.8.1-incubating</strong></a>.
+                            <a href="https://amoro.apache.org/docs/latest/../../docs/0.9.0/"><strong>0.9.0-incubating</strong></a>.
                         </p>
                     </div>
                     <!--
@@ -685,7 +703,7 @@
 </code></pre><p>You can also view the OpenAPI specification YAML in the repository at <code>amoro-ams/src/main/resources/openapi/openapi.yaml</code>, or use the <a href="https://editor-next.swagger.io/?url=https://raw.githubusercontent.com/apache/amoro/master/amoro-ams/src/main/resources/openapi/openapi.yaml">Swagger Editor</a> online.</p>
 <h2 id="building-the-openapi-sdk">Building the OpenAPI SDK</h2>
 <p>Build the OpenAPI SDK using Maven:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./mvnw clean package -pl amoro-openapi-sdk -am -Popenapi-sdk
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>./mvnw clean package -pl amoro-openapi-sdk -am -Popenapi-sdk
 </span></span></code></pre></div></div>
                 
                     

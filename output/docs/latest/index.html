@@ -32,7 +32,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<meta name="generator" content="Hugo 0.160.0">
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -84,6 +83,7 @@
     
     
 
+	<meta name="generator" content="Hugo 0.173.2">
 </head>
 <body>
 
@@ -146,6 +146,10 @@
                         
                             <li class="topnav-page-selection">
                             <a   href="https://amoro.apache.org/docs/latest/../../docs/latest/">latest</a>
+                            </li class="topnav-page-selection">
+                        
+                            <li class="topnav-page-selection">
+                            <a   href="https://amoro.apache.org/docs/latest/../../docs/0.9.0/">0.9.0-incubating</a>
                             </li class="topnav-page-selection">
                         
                             <li class="topnav-page-selection">
@@ -308,6 +312,8 @@
         
             
         
+            
+        
     
 
     
@@ -414,6 +420,10 @@
                     
                         <li>
                             <a href="./self-optimizing/">Self-Optimizing</a>
+                        </li>
+                    
+                        <li>
+                            <a href="./process/">Processes</a>
                         </li>
                     
                         <li>
@@ -556,6 +566,14 @@
                             <a href="./mixed-hive-format/">Mixed-Hive</a>
                         </li>
                     
+                        <li>
+                            <a href="./hudi-format/">Hudi</a>
+                        </li>
+                    
+                        <li>
+                            <a href="./lance-format/">Lance</a>
+                        </li>
+                    
                 </ul>
         </div>
             
@@ -662,7 +680,7 @@
                         <p>This documentation reflects the <code>latest</code> development version and may change before the next official release.</p>
                         <p>
                             For the latest stable documentation, see
-                            <a href="https://amoro.apache.org/docs/latest/../../docs/0.8.1/"><strong>0.8.1-incubating</strong></a>.
+                            <a href="https://amoro.apache.org/docs/latest/../../docs/0.9.0/"><strong>0.9.0-incubating</strong></a>.
                         </p>
                     </div>
                     <!--
@@ -721,65 +739,65 @@ For details, please refer to: <a href="https://paimon.apache.org/docs/master/">P
 <h3 id="mixed-format">Mixed format</h3>
 <p>Amoro support multiple processing engines for Mixed format as below:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Processing Engine</th>
-          <th>Version</th>
-          <th>Batch Read</th>
-          <th>Batch Write</th>
-          <th>Batch Overwrite</th>
-          <th>Streaming Read</th>
-          <th>Streaming Write</th>
-          <th>Create Table</th>
-          <th>Alter Table</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Flink</td>
-          <td>1.18.x, 1.19.x</td>
-          <td>✔</td>
-          <td>✔</td>
-          <td>✖</td>
-          <td>✔</td>
-          <td>✔</td>
-          <td>✔</td>
-          <td>✖</td>
-      </tr>
-      <tr>
-          <td>Spark</td>
-          <td>3.3, 3.4, 3.5</td>
-          <td>✔</td>
-          <td>✔</td>
-          <td>✔</td>
-          <td>✖</td>
-          <td>✖</td>
-          <td>✔</td>
-          <td>✔</td>
-      </tr>
-      <tr>
-          <td>Hive</td>
-          <td>2.x, 3.x</td>
-          <td>✔</td>
-          <td>✖</td>
-          <td>✔</td>
-          <td>✖</td>
-          <td>✖</td>
-          <td>✖</td>
-          <td>✔</td>
-      </tr>
-      <tr>
-          <td>Trino</td>
-          <td>406</td>
-          <td>✔</td>
-          <td>✖</td>
-          <td>✔</td>
-          <td>✖</td>
-          <td>✖</td>
-          <td>✖</td>
-          <td>✔</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Processing Engine</th>
+					<th>Version</th>
+					<th>Batch Read</th>
+					<th>Batch Write</th>
+					<th>Batch Overwrite</th>
+					<th>Streaming Read</th>
+					<th>Streaming Write</th>
+					<th>Create Table</th>
+					<th>Alter Table</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Flink</td>
+					<td>1.18.x, 1.19.x, 1.20.x</td>
+					<td>✔</td>
+					<td>✔</td>
+					<td>✖</td>
+					<td>✔</td>
+					<td>✔</td>
+					<td>✔</td>
+					<td>✖</td>
+			</tr>
+			<tr>
+					<td>Spark</td>
+					<td>3.3, 3.4, 3.5</td>
+					<td>✔</td>
+					<td>✔</td>
+					<td>✔</td>
+					<td>✖</td>
+					<td>✖</td>
+					<td>✔</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Hive</td>
+					<td>2.x, 3.x</td>
+					<td>✔</td>
+					<td>✖</td>
+					<td>✔</td>
+					<td>✖</td>
+					<td>✖</td>
+					<td>✖</td>
+					<td>✔</td>
+			</tr>
+			<tr>
+					<td>Trino</td>
+					<td>406</td>
+					<td>✔</td>
+					<td>✖</td>
+					<td>✔</td>
+					<td>✖</td>
+					<td>✖</td>
+					<td>✖</td>
+					<td>✔</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="user-cases">User cases</h2>
 <h3 id="self-managed-streaming-lakehouse">Self-managed streaming Lakehouse</h3>
